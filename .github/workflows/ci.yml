@@ -1,0 +1,57 @@
+name: CI — Build, Test & Package IPK
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Pillow for icons
+        run: python3 -m pip install Pillow
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Run unit tests
+        run: npm test
+
+      - name: Verify JS service modules
+        run: |
+          node -e "
+            const s = require('./service/lib/subtitleUtils');
+            const v = s.toWebVtt(Buffer.from('1\r\n00:00:01,000 --> 00:00:03,000\r\n{\\an8}Hola\r\n'), 'test.srt');
+            if (!v.includes('00:00:01.000 --> 00:00:03.000') || v.includes('an8')) process.exit(1);
+            require('./service/lib/httpProxy');
+            require('./service/lib/companionServer');
+            console.log('JS service syntax & conversion verified');
+          "
+
+      - name: Install official webOS CLI
+        run: npm install -g @webos-tools/cli
+
+      - name: Package & verify IPK
+        run: bash scripts/package-ipk.sh
+
+      - name: Upload IPK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: notflix-webos-ipk
+          path: release/Notflix-webOS-v*.ipk

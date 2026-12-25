@@ -1,0 +1,20 @@
+{
+  "id": "com.notflix.webos.service",
+  "description": "Notflix webOS Networking & Companion Service",
+  "services": [
+    {
+      "name": "com.notflix.webos.service",
+      "description": "HTTP proxy, subtitle conversion, and optional phone remote companion",
+      "commands": [
+        { "name": "ping", "public": true },
+        { "name": "fetch", "public": true },
+        { "name": "fetchSubtitle", "public": true },
+        { "name": "companionStart", "public": true },
+        { "name": "companionStop", "public": true },
+        { "name": "companionPoll", "public": true },
+        { "name": "getNetworkInfo", "public": true },
+        { "name": "keepAwake", "public": true }
+      ]
+    }
+  ]
+}

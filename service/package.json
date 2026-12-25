@@ -1,0 +1,7 @@
+{
+  "name": "com.notflix.webos.service",
+  "version": "1.0.0",
+  "description": "Notflix webOS CORS-free HTTP proxy, subtitle converter, and LAN companion service (Node.js 16 compatible)",
+  "main": "index.js",
+  "license": "GPL-3.0"
+}

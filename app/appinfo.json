@@ -1,0 +1,25 @@
+{
+  "id": "com.notflix.webos",
+  "version": "1.0.0",
+  "vendor": "Notflix Community Port",
+  "type": "web",
+  "main": "index.html",
+  "title": "Notflix",
+  "appDescription": "Cinematic, remote-first interface built on NuvioTV, ported to LG webOS 25 (GPL-3.0).",
+  "icon": "icon.png",
+  "largeIcon": "largeIcon.png",
+  "splashBackground": "splashBackground.png",
+  "bgColor": "#0B0B0D",
+  "iconColor": "#0B0B0D",
+  "resolution": "1920x1080",
+  "disableBackHistoryAPI": true,
+  "handlesRelaunch": false,
+  "transparent": false,
+  "supportGIP": false,
+  "requiredMemory": 256,
+  "requiredPermissions": [
+    "time.query",
+    "activity.operation"
+  ],
+  "requiredACG": []
+}
